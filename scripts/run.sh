@@ -51,10 +51,9 @@ if [ -z "${EOP_LIB:-}" ]; then
 fi
 [ -n "${EOP_LIB:-}" ] && [ -f "$EOP_LIB" ] || { echo "run: Eye of Providence is required: run scripts/setup.sh or set EOP_LIB" >&2; exit 1; }
 
-# --idle ADDR:SDA: the SDK idle loop in SelectThread (lwz rD,SDA(r13); cmplwi rD,0; beq itself). Not derived for this
-# game yet (docs/STATUS.md); without it the host simply does not skip idle time. Set CARS_IDLE=ADDR:SDA to pass one.
-IDLE=()
-[ -n "${CARS_IDLE:-}" ] && IDLE=(--idle "$CARS_IDLE")
+# --idle: the SDK idle loop in SelectThread (lwz r0,-28592(r13); cmplwi r0,0; beq itself), named by the game's own
+# symbols (CarsGCN.elf on its disc); the host checks these words against the DOL before using them.
+IDLE=(--idle 0x8030D268:-28592)
 # --rel-image: a REL module at the address the game links it, when make_core.sh lifted any (none on this disc)
 # The performance overlay is on by default, as the launcher sets it (launcher.py: the rows of
 # eop/user/performance.ini); a start from here writes the same rows when there are none yet.

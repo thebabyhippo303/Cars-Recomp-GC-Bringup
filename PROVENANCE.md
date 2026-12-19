@@ -22,8 +22,8 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
   the DejaVu font for the IPL ROM font).
 - **What was not carried over from the Finding Nemo tree:** its lift profile,
   its Direct GX descriptor and its idle-loop address, which are that game's
-  addresses. `scripts/run.sh` takes an idle loop only through `CARS_IDLE`
-  until one is derived for this game.
+  addresses; this game's own are in `lift/` and `scripts/run.sh`, derived
+  from its executable (`docs/STATUS.md`).
 - Function names and boundaries: the game's own `/CarsGCN.elf` on its disc,
   byte-identical to `main.dol` once converted with `dtk elf2dol` (the
   SHA-256 of the two files is the same); the names stay in `../work`, outside

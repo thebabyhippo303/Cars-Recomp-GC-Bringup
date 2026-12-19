@@ -45,3 +45,10 @@
   (`lift/lift-profile.json`: id `GKJE78`, `gx_profile` `dgx.json`, no known
   stops: the first lift decides whether one is needed). Not lifted, built or
   run.
+- 01:03 the SDK idle loop, read from the game's own `SelectThread`
+  (`8030D11C`, 0x228 bytes): `lwz r0,-28592(r13); cmplwi r0,0; beq` to itself
+  at `8030D268` (the three words `800D9050 28000000 4182FFF8`; a second
+  `lwz`/`cmplwi`/`beq` at `8030D278` branches back to an earlier call, not to
+  itself, so it is not the idle loop). `scripts/run.sh` passes
+  `--idle 0x8030D268:-28592`; the host checks those words against the DOL
+  before using them. Not yet exercised: nothing has been run.
