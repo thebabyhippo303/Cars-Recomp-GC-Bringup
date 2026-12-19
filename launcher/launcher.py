@@ -456,7 +456,7 @@ def gui_main():
         def on_about(self, _b):
             dlg = Gtk.AboutDialog(transient_for=self, modal=True)
             dlg.set_program_name("Cars — native port")
-            dlg.set_comments("A static recompilation of the GameCube game (GKJE78) with the Nimbus Lifter (3d012e1), "
+            dlg.set_comments("A static recompilation of the GameCube game (GKJE78) with the Nimbus Lifter (70c9e2c), "
                              "drawn by Eye of Providence. No game code or assets are included: you supply your own disc.")
             dlg.set_license_type(Gtk.License.GPL_3_0_ONLY)
             if REPO_URL:

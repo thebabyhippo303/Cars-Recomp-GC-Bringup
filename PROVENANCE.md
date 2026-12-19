@@ -29,7 +29,7 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
   SHA-256 of the two files is the same); the names stay in `../work`, outside
   this repository.
 - Not used: any decompilation of this game, any emulator code.
-- **Lifter:** the public Nimbus Lifter at commit `3d012e1`, which has the
+- **Lifter:** the public Nimbus Lifter at commit `70c9e2c`, which has the
   `known_stops` profile option and the Direct GX tool's named-difference
   options inside it; the per-port patch to a private copy of Kit 07
   (`c88fc71`) that the earlier ports carry is not used here.
