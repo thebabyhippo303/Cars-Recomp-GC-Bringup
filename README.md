@@ -216,6 +216,12 @@ events.
 
 ## Performance
 
+**Not a clean measurement.** The readings below are from the overlay
+during live play while the same laptop encoded the live stream and showed
+two web pages, with the game's CPU core held near 1 GHz at times; they are
+not a measurement. A clean run comes first: an idle machine, the CPU clocks
+checked, the conditions written beside the numbers.
+
 Not measured on a recorded route yet. What the overlay showed while playing
 on the laptop (Intel Core Ultra 7 155H, Arc graphics, Linux, renderer at 1×,
 Eye of Providence 0.1.5, while the laptop also streamed): the game's 30 FPS
