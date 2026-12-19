@@ -64,8 +64,8 @@ scripts/run.sh
 
 The scripts and the host are the Finding Nemo port's, renamed for this game
 (see `PROVENANCE.md`); none of them has been run for Cars yet. The lift
-profile and the Direct GX descriptor are not in the tree yet, so setup does
-not finish a lift today.
+profile (no known stops recorded yet) and the Direct GX descriptor are in
+`lift/`; no lift has been run, so setup has not finished one.
 
 ## Controls
 
@@ -113,8 +113,17 @@ What each button does in the game is filled in as it is played.
   same, header included. So the ELF's function boundaries and names apply to
   `main.dol` as they are. They stay in `../work`, outside this repository.
 
-Not yet done: the Direct GX descriptor and lift profile, the lift, a boot,
-any picture, play, saves.
+**Direct GX descriptor made** (`lift/dgx.json`, from `dgx_game.py` with the
+ELF's names, run against Dino Thunder's `GXBegin`): `GXBegin` at `80365948`
+(its header store `803659F4`, the vertex count in r30), `__GXData` at
+`r2-18368`, GX library `80362890..80369A48`. The tool compared `GXBegin` word
+for word with Dino Thunder's (call targets and small-data accesses masked),
+found exactly one header store and one `__GXData` slot, and exited 0.
+Not checked by this tool in this mode: the layout of `__GXData`'s vertex
+descriptor and attribute tables (it names `layout_checked: []`); the first
+lift and boot will show it.
+
+Not yet done: the lift, a boot, any picture, play, saves.
 
 ## Timed development
 
@@ -130,12 +139,17 @@ then.
   Cars (USA).nkit.iso`.
 - **T+15 min** - Intake: `GKJE78`, SDK builds above, no REL modules, Bink
   movies; the unstripped `/CarsGCN.elf` found.
-- **T+16 min** - `CarsGCN.elf` converted with `dtk elf2dol`: byte-identical
+- **T+15 min** - `CarsGCN.elf` converted with `dtk elf2dol`: byte-identical
   to `main.dol`. Its 13,396 function names apply directly.
+- **T+16 min** - The Direct GX descriptor: `GXBegin` (`80365948`) proven
+  word for word against Dino Thunder's.
 - **T+19 min** - This repository's first commit: the host, scripts, launcher
   and tests from the Finding Nemo port, renamed for this game
   (`cars-gc`, `CARS_*`, `scripts/carsdisc.py`, disc ID and `main.dol`
-  digest).
+  digest). The Finding Nemo lift profile, descriptor and idle-loop address
+  were not carried over: they are that game's.
+- **T+21 min** - The Direct GX descriptor and the lift profile committed
+  (no known stops: the first lift decides whether one is needed).
 
 ## License and provenance
 

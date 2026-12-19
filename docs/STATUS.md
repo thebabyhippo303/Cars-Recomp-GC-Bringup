@@ -29,3 +29,19 @@
   scripts, launcher and tests, renamed for this game; the README, STATUS and
   PROVENANCE true at that moment. The Direct GX descriptor and lift profile
   are not in it yet. Nothing was lifted, built or run.
+- 00:55 Direct GX profile (`lift/dgx.json`, `dgx_game.py` with the ELF's
+  names, `--ref-dol` Dino Thunder's `main.dol`, `--ref-gxbegin 8013EB10`):
+  this game's `GXBegin` at `80365948` (0xD0 bytes), its header store
+  `803659F4` (`sth r30,-32768(r3)`, the vertex count in r30), `__GXData` at
+  `r2-18368`, GX library `80362890..80369A48`. The tool compared `GXBegin` word for word with
+  Dino Thunder's (call targets and small-data accesses masked), found
+  exactly one header store and one `__GXData` slot, and exited 0. In this
+  mode the tool does not check the layout of `__GXData`'s vertex descriptor
+  and attribute tables (`layout_checked` is empty): the first lift and boot
+  will show it. `SelectThread` is named at `8030D11C` in the ELF's symbols;
+  its idle loop is not derived yet.
+- 00:58 first commit `904ff6b` pushed (above).
+- 01:00 second commit: the Direct GX descriptor and the lift profile
+  (`lift/lift-profile.json`: id `GKJE78`, `gx_profile` `dgx.json`, no known
+  stops: the first lift decides whether one is needed). Not lifted, built or
+  run.
