@@ -45,10 +45,21 @@
   (`lift/lift-profile.json`: id `GKJE78`, `gx_profile` `dgx.json`, no known
   stops: the first lift decides whether one is needed). Not lifted, built or
   run.
-- 01:03 the SDK idle loop, read from the game's own `SelectThread`
+- 01:01 the SDK idle loop, read from the game's own `SelectThread`
   (`8030D11C`, 0x228 bytes): `lwz r0,-28592(r13); cmplwi r0,0; beq` to itself
   at `8030D268` (the three words `800D9050 28000000 4182FFF8`; a second
   `lwz`/`cmplwi`/`beq` at `8030D278` branches back to an earlier call, not to
   itself, so it is not the idle loop). `scripts/run.sh` passes
   `--idle 0x8030D268:-28592`; the host checks those words against the DOL
   before using them. Not yet exercised: nothing has been run.
+- 01:03-01:19 first lift (Kit 07 `c88fc71` with the known-stops patch
+  available but no known stop given, `-O2`, 12 jobs, address space capped at
+  22 GB, 958.7 s of which 616.8 s emit): no stop. 13,674 guest functions
+  (the ELF names 13,396; the lifter's discovery finds the rest), 51,558 `bl`
+  sites direct, 266 Direct GX sites in 120 files (120 scopes, 123 gather-pipe
+  batches, 22 continuations, exactly one GXBegin lift), 106 static-record
+  sites in 43 files, 21 functions with `mtmsr` (26 sites); 365 compilation
+  units; one core `GKJE78.so`, 226,849,520 bytes, SHA-256
+  `8a6645e15155cdd2e06cfa565175532d4a7e7a734fa1716d9c5eeeef1fbbd06b`. Not
+  booted: the core has not been run, so the AX microcode, the `__GXData`
+  layout and the first stop are still open.
