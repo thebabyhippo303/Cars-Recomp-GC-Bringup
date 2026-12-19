@@ -1,0 +1,151 @@
+# Cars · GameCube to Linux - Windows & Android coming soon
+
+A native static-recompilation port of **Disney-Pixar Cars** (GameCube, USA,
+`GKJE78`) built with the TNRP method: the game's PowerPC code is lifted ahead
+of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)
+Kit 07**) and compiled to a native module, and a GPL-3.0 host supplies guest
+RAM, the Flipper device registers, timing and interrupts, pads, memory card,
+disc and the audio DSP's work. Graphics go only through
+**[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence)
+(EoP)**, the TNRP Vulkan renderer, opened as a GX window session. There is no
+emulator and no interpreter anywhere in this tree, and no fallback path: an
+unlifted guest address, an unknown device register or an unrecognised DSP
+command is a loud stop that names itself. You supply your own disc.
+
+A timed bring-up, built live on stream. This README is updated with every
+step; `docs/STATUS.md` has the exact state.
+
+[Quick start](#quick-start) · [Controls](#controls) · [Status](#status) ·
+[Timed development](#timed-development)
+
+## Gameplay
+
+No pictures yet: the game has not been booted. They come with the first
+boot, captured from the Linux port.
+
+**Verified so far** - the disc intake and the game's own symbols (below).
+Not yet done: the lift, a boot, any picture, play, saves.
+
+## No game code or assets are in this repository
+
+You need your own disc of the USA release (`GKJE78`): a plain ISO, an NKit
+ISO, or the 7z/zip archive it came in (the common download is a 7-Zip
+archive named `.zip`; the type is read from its first bytes). Setup checks
+the game ID and the SHA-256 of its `main.dol`. Everything made from the disc
+(the lifted C, the compiled core, saves, save states, renderer caches) is
+written to `../work` next to this checkout and is never committed (see
+`.gitignore`).
+
+## Requirements
+
+- Linux x86-64 with a Vulkan driver (the renderer needs `libvulkan.so.1`,
+  `libpng16` and `libfreetype`; see EoP's `REQUIREMENTS.txt`).
+- Clang 20 (or clang), CMake 3.25+, Ninja, Python 3.12+, git, curl, patch,
+  binutils (`nm`).
+- For the launcher window: `python3-gi` with GTK 3. For archives: `7z`.
+- Memory for the lift: this game has 13,396 named functions, more than any
+  earlier port in this lineage. The Bionicle Heroes lift (8,008 functions)
+  was done on a machine with 32 GB because a 15 GB laptop ran out on a
+  larger game of the same family; plan for at least 32 GB, or a large swap.
+  Not yet measured for this game.
+
+## Quick start
+
+```sh
+# 1. Once: download Eye of Providence 0.1.4 (checksum pinned), build the host,
+#    unpack and check your disc, lift and compile the game (all into ../work).
+scripts/setup.sh "/path/to/your/Cars disc or archive"
+
+# 2. Play: the graphical launcher ...
+scripts/launcher.sh
+#    ... or straight from the command line
+scripts/run.sh
+```
+
+The scripts and the host are the Finding Nemo port's, renamed for this game
+(see `PROVENANCE.md`); none of them has been run for Cars yet. The lift
+profile and the Direct GX descriptor are not in the tree yet, so setup does
+not finish a lift today.
+
+## Controls
+
+The port's key table (the launcher's **Controls**):
+
+| Keyboard | GameCube |
+|---|---|
+| Arrow keys | Control stick |
+| `X` | A |
+| `Z` | B |
+| `C` / `S` | X / Y |
+| `D` | Z |
+| `Q` / `W` | L / R |
+| `I` `J` `K` `L` | C-stick |
+| `T` `F` `G` `H` | D-pad |
+| `Return` | Start |
+| `F5` / `F7` | Save state / load the newest state |
+| `F1` / `F3` / `F11` | Renderer menu / performance overlay / full screen |
+
+What each button does in the game is filled in as it is played.
+
+## Status
+
+**Disc intake done.** What the disc holds, read by the lifter's intake tool
+(`new_port.sh`):
+
+- `GKJE78`, "Cars", USA, header version byte 0; an NKit ISO of
+  1,418,084,352 bytes in a 7-Zip archive of 857,879,142 bytes; 24,012 files.
+- `main.dol`: 4,031,520 bytes, SHA-256 `dc9180d8…1dea`, entry `0x80003154`.
+  No REL modules (no `.rel` file in the disc's file table).
+- SDK builds in the executable: GX and OS Nov 10 2004, DVD Feb 12 2004, AX
+  Dec 2 2003, AR and ARQ Nov 26 2003, PAD Aug 6 2003, VI, AI, DSP, EXI, SI
+  and CARD Apr 17 2003. The GX build is newer than the ones in the earlier
+  ports of this lineage (Finding Nemo Apr 2003, Dino Thunder Nov 2003,
+  Battalion Wars and Bionicle Heroes Apr 2004).
+- Data: 5 Bink movies (`.bik`, 71.7 MB, decoded by the game's own code, as in
+  Dino Thunder), 134 DSP-ADPCM sounds (`.adp`), 212 `.str` files, 2 TPL
+  textures, and many files of the game's own formats. The intake tool's file
+  table and per-extension summary stay in `../work`, outside this repository.
+- `/CarsGCN.elf` on the disc (5,049,264 bytes): the game's own executable,
+  not stripped: ELF32 PowerPC big-endian, entry `0x80003154`, a symbol table
+  with 13,396 functions (C++ mangled names, `__sinit_*` initialisers, a
+  Metrowerks `.mwcats.text` section). Converted to a DOL with `dtk elf2dol`
+  it is byte-identical to `main.dol`: the SHA-256 of the whole file is the
+  same, header included. So the ELF's function boundaries and names apply to
+  `main.dol` as they are. They stay in `../work`, outside this repository.
+
+Not yet done: the Direct GX descriptor and lift profile, the lift, a boot,
+any picture, play, saves.
+
+## Timed development
+
+Clock started with the Owner's go, 2026-12-19 00:39:29 CST. Times are from
+then.
+
+- **T+0** - Bring-up given: the disc archive and an empty repository
+  (GPL-3.0 `LICENSE`). Queued behind Finding Nemo.
+- **T+14 min** - Reference reading done (the three textbooks, the PSP and
+  GameCube port READMEs).
+- **T+14 min** - The archive identified (a 7-Zip archive named `.zip`; its
+  first bytes `37 7A BC AF 27 1C`) and unpacked: one member, `Disney-Pixar
+  Cars (USA).nkit.iso`.
+- **T+15 min** - Intake: `GKJE78`, SDK builds above, no REL modules, Bink
+  movies; the unstripped `/CarsGCN.elf` found.
+- **T+16 min** - `CarsGCN.elf` converted with `dtk elf2dol`: byte-identical
+  to `main.dol`. Its 13,396 function names apply directly.
+- **T+19 min** - This repository's first commit: the host, scripts, launcher
+  and tests from the Finding Nemo port, renamed for this game
+  (`cars-gc`, `CARS_*`, `scripts/carsdisc.py`, disc ID and `main.dol`
+  digest).
+
+## License and provenance
+
+The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
+The vendored Hashi components keep their MIT notice
+(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned Kit 07 commit),
+Eye of Providence (0.1.4 release) and the game disc are not bundled and stay
+under their own terms. The host started from the Finding Nemo port, whose
+lineage goes back through BIONICLE Heroes, Power Rangers: Dino Thunder,
+Yu-Gi-Oh! The Falsebound Kingdom, Harvest Moon: A Wonderful Life and Super
+Mario Sunshine to Beyblade VForce; no emulator code is used and no
+decompilation of this game. Exact revisions and borrowed components are in
+`PROVENANCE.md`.
