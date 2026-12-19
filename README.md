@@ -39,8 +39,8 @@ screen; the title, the main menu, Story Mode (Full Size), its opening scene
 in Radiator Springs, and the first race driven live: gas, steering, McQueen
 up to 101 mph through town and the desert, and the game's own off-track
 reset, at about 30 FPS. F5 save states written at the start line and
-mid-race. Not yet done: finishing a race, the game's save after it, loading
-a state, the other events, a game started with the launcher's PLAY button,
+mid-race, and a start from the mid-race state. Not yet done: finishing a
+race, the game's save after it, the other events, a game started with the launcher's PLAY button,
 a controller, speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
@@ -85,6 +85,20 @@ profile (no known stops needed by the first lift) and the Direct GX
 descriptor are in `lift/`. The first lift compiled (below); setup and the
 scripts have not been run end to end for Cars.
 
+### Launcher
+
+![The launcher: disc GKJE78 verified, Eye of Providence 0.1.5 (release), host built, one core lifted (main.dol); internal resolution, full screen, vertical sync, performance overlay and volume](docs/screenshots/launcher.png)
+
+**Choose disc…** takes an ISO, NKit ISO or an archive (unpacked once into
+`../work/disc`); the cover is your disc's own banner. **Set up…** runs
+`scripts/setup.sh` with a live log. **PLAY** starts the game with the
+settings on the right: internal resolution 1× to 6×, full screen, vertical
+sync, the performance overlay (on by default) and volume, written to the
+renderer's files in `../work/eop/user` before each start (the in-game **F1**
+menu changes the same files). **Controls** lists the keys, **Saves folder**
+opens `../work/saves`. The picture is this launcher on this checkout; a game
+started with its PLAY button has not been played yet.
+
 ## Controls
 
 The port's key table (the launcher's **Controls**):
@@ -116,8 +130,10 @@ Load do the same. States are `*.carsstate` files in `../work/states`
 game from one. A state holds the whole machine (CPU, RAM, ARAM, every device
 the host models, the Direct GX gather state and the GX register file); the
 memory card is never part of a state. Two states were written in the first
-race (field 9806 at the start line, 12785 mid-race); loading one has not
-been checked on this game yet.
+race (field 9806 at the start line, 12785 mid-race). Checked: a start with
+`--load-state` from the mid-race state went straight back into the race
+(5th of 5, the lap clock running), the car drove on with gas and steering,
+and the game's off-track countdown worked.
 
 ## Status
 
@@ -173,10 +189,11 @@ was checked off screen: 2,266 frames, no flashed frame, the movies play.
 menu, Story Mode (Full Size), its opening scene in Radiator Springs, and the
 first race driven live with the keyboard, McQueen up to 101 mph, the game's
 off-track reset working; about 30 FPS, the CPU thread at 80-94%. Save states
-written at the start line and mid-race.
+written at the start line and mid-race; the mid-race state loads and play
+goes on.
 
-Not yet done: finishing a race and the game's save after it, loading a
-state, the other events.
+Not yet done: finishing a race and the game's save after it, the other
+events.
 
 ## Bring-up notes
 
