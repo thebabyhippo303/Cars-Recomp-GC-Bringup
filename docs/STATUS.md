@@ -63,3 +63,6 @@
   `8a6645e15155cdd2e06cfa565175532d4a7e7a734fa1716d9c5eeeef1fbbd06b`. Not
   booted: the core has not been run, so the AX microcode, the `__GXData`
   layout and the first stop are still open.
+- 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. This game's boot checked on the published 0.1.5 library off screen: no flashed frame.
+- 2026-12-19 01:36 first boot (laptop, renderer from EoP `main` at `49ef132`): no stop. Logo movies (Bink: Pixar, Buena Vista Games, THQ, the developer's) and the legal screen, 30 FPS; DSP microcode AX 0x1EC0 fnv `df45d3dc67675988`, accepted. Memory card A created.
+- 01:47 the game window was left open on the live stream and its movies flashed green single frames: closed. Found off screen (private headless compositor, `AURORA_TRACE_XFB`): the XFB check hashed 480 rows while the game's display copies are 448 rows and it writes the 32 rows after them; fixed in EoP `1824c61` (only the copy's own bytes count). Dino Thunder showed the same flash for half-drawn frames; `2da1430` shows still-zero memory black. Released as EoP 0.1.5.

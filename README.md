@@ -20,11 +20,20 @@ step; `docs/STATUS.md` has the exact state.
 
 ## Gameplay
 
-No pictures yet: the game has not been booted. They come with the first
-boot, captured from the Linux port.
+| | |
+|---|---|
+| ![The Pixar lamp logo, a Bink movie the game decodes on its CPU into the frame buffer](docs/screenshots/pixar-movie.png) | ![The legal screen with the Cars logo](docs/screenshots/legal-screen.png) |
 
-**Verified so far** - the disc intake and the game's own symbols (below).
-Not yet done: the lift, a boot, any picture, play, saves.
+Captured from the Linux port's first boot in the EoP window at 1× (640 ×
+480), performance overlay on. The movies are drawn by the game's CPU into
+the frame buffer and need Eye of Providence 0.1.5 or later.
+
+**Verified so far** - the disc intake and the game's own symbols, the lift
+(one native core of 13,674 functions) and a first boot with no stop: the
+Pixar, Buena Vista Games, THQ and developer logo movies (Bink) and the legal
+screen, at the game's 30 FPS; the AX audio microcode accepted. Not yet done:
+the title and menus, play, saves, save states, a game started with the
+launcher's PLAY button, a controller, speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
 
@@ -52,7 +61,7 @@ written to `../work` next to this checkout and is never committed (see
 ## Quick start
 
 ```sh
-# 1. Once: download Eye of Providence 0.1.4 (checksum pinned), build the host,
+# 1. Once: download Eye of Providence 0.1.5 (checksum pinned), build the host,
 #    unpack and check your disc, lift and compile the game (all into ../work).
 scripts/setup.sh "/path/to/your/Cars disc or archive"
 
@@ -127,9 +136,18 @@ lift and boot will show it.
 **First lift compiled** on a desktop with 25 GB of memory, 12 jobs: 13,674
 guest functions and one native core of 226,849,520 bytes in 958.7 seconds
 (616.8 of them emitting source), with no stop and no known-stop patch
-needed; 266 Direct GX sites, one `GXBegin` lift. The core is not booted yet.
+needed; 266 Direct GX sites, one `GXBegin` lift.
 
-Not yet done: a boot, any picture, play, saves.
+**First boot, no stop** (laptop): the four logo movies (Bink, decoded by the
+game into the frame buffer from the CPU) and the legal screen at 30 FPS. The
+DSP microcode is the AX that Dino Thunder and Finding Nemo use (0x1EC0 bytes,
+fnv `df45d3dc67675988`), accepted by its fingerprint. The first boot ran on
+a renderer with the first version of the CPU-written XFB change, which
+flashed single green frames in these movies; that was fixed in Eye of
+Providence before its 0.1.5 release, and the boot on the published 0.1.5
+was checked off screen: 2,266 frames, no flashed frame, the movies play.
+
+Not yet done: the title and menus, play, saves.
 
 ## Timed development
 
@@ -160,13 +178,21 @@ then.
   (`8030D268`) and put in `scripts/run.sh`.
 - **T+24-40 min** - First lift (`make_core.sh`, Kit 07, `-O2`): 13,674
   functions, no stop, one core of 226,849,520 bytes, 958.7 s.
+- **T+57 min** - First boot on the laptop, no stop: the Pixar, Buena Vista
+  Games, THQ and developer logo movies and the legal screen, 30 FPS.
+- **T+68 min** - The game window was left open on the live stream, where
+  its movies flashed green frames: closed. Cause found off screen in Eye of
+  Providence's new XFB code (memory past the display copy, and rows not yet
+  drawn, were shown); fixed as `1824c61` and `2da1430`.
+- **T+113 min** - Eye of Providence 0.1.5 released with the fix and pinned
+  here; the boot checked on it off screen: 2,266 frames, no flashed frame.
 
 ## License and provenance
 
 The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
 The vendored Hashi components keep their MIT notice
 (`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned commit `70c9e2c`),
-Eye of Providence (0.1.4 release) and the game disc are not bundled and stay
+Eye of Providence (0.1.5 release) and the game disc are not bundled and stay
 under their own terms. The host started from the Finding Nemo port, whose
 lineage goes back through BIONICLE Heroes, Power Rangers: Dino Thunder,
 Yu-Gi-Oh! The Falsebound Kingdom, Harvest Moon: A Wonderful Life and Super
