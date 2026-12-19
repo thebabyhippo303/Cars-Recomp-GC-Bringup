@@ -3454,7 +3454,7 @@ std::string state_dir(const Machine& m) {
     return m.opt.save_dir + "/../states";
 }
 
-// The newest *.fnstate in the state folder ("" when there is none).
+// The newest *.carsstate in the state folder ("" when there is none).
 std::string newest_state(const Machine& m) {
     const std::string dir = state_dir(m);
     std::string best;
@@ -3462,7 +3462,7 @@ std::string newest_state(const Machine& m) {
     if (DIR* d = opendir(dir.c_str())) {
         while (const dirent* e = readdir(d)) {
             const std::string name = e->d_name;
-            if (name.size() < 9 || name.compare(name.size() - 8, 8, ".fnstate")) continue;
+            if (name.size() < 11 || name.compare(name.size() - 10, 10, ".carsstate")) continue;
             struct stat st{};
             const std::string p = dir + "/" + name;
             if (stat(p.c_str(), &st) == 0 && (best.empty() || st.st_mtime > best_t || (st.st_mtime == best_t && p > best))) {
@@ -3501,7 +3501,7 @@ bool save_state(Machine& m) {
     const time_t t = time(nullptr);
     std::strftime(stamp, sizeof stamp, "%Y%m%d-%H%M%S", localtime(&t));
     const std::string path = dir + "/" + std::string(m.module->game, strnlen(m.module->game, 6)) + "-" + stamp + "-f" +
-                             std::to_string(m.fields) + ".fnstate";
+                             std::to_string(m.fields) + ".carsstate";
     const std::string tmp = path + ".part";
     FILE* f = std::fopen(tmp.c_str(), "wb");
     if (!f || std::fwrite(buf.data(), 1, buf.size(), f) != buf.size() || std::fclose(f) != 0 ||

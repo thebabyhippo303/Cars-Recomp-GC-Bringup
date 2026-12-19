@@ -15,25 +15,33 @@ command is a loud stop that names itself. You supply your own disc.
 A timed bring-up, built live on stream. This README is updated with every
 step; `docs/STATUS.md` has the exact state.
 
-[Quick start](#quick-start) · [Controls](#controls) · [Status](#status) ·
-[Timed development](#timed-development)
+[Quick start](#quick-start) · [Controls](#controls) · [Save states](#save-states) ·
+[Status](#status) · [Performance](#performance) · [Timed development](#timed-development)
 
 ## Gameplay
 
 | | |
 |---|---|
-| ![The Pixar lamp logo, a Bink movie the game decodes on its CPU into the frame buffer](docs/screenshots/pixar-movie.png) | ![The legal screen with the Cars logo](docs/screenshots/legal-screen.png) |
+| ![The Pixar lamp logo, a Bink movie the game decodes on its CPU into the frame buffer](docs/screenshots/pixar-movie.png) | ![The title: the Radiator Springs billboard, Press START](docs/screenshots/title.png) |
+| ![The main menu, Story Mode](docs/screenshots/main-menu.png) | ![The game's own driving-controls screen while Story Mode loads](docs/screenshots/driving-controls.png) |
+| ![The opening scene: the Radiator Springs Grand Prix banner over Main Street](docs/screenshots/grand-prix-scene.png) | ![Mater: "Ladies and gentlecars..."](docs/screenshots/mater.png) |
+| ![Lightning McQueen under the banner: "So let's get this show on the road!"](docs/screenshots/mcqueen.png) | ![The award screen before the first race](docs/screenshots/award-info.png) |
+| ![The first race: McQueen at 101 mph on the desert road](docs/screenshots/race-desert.png) | ![Off the track: the game's own OFF TRACK reset](docs/screenshots/off-track.png) |
 
-Captured from the Linux port's first boot in the EoP window at 1× (640 ×
-480), performance overlay on. The movies are drawn by the game's CPU into
-the frame buffer and need Eye of Providence 0.1.5 or later.
+Captured directly from the Linux port in the EoP window at 1× (640 × 480),
+performance overlay on, played live with the keyboard on the Eye of
+Providence 0.1.5 release (the race frames are from the live feed).
 
 **Verified so far** - the disc intake and the game's own symbols, the lift
-(one native core of 13,674 functions) and a first boot with no stop: the
-Pixar, Buena Vista Games, THQ and developer logo movies (Bink) and the legal
-screen, at the game's 30 FPS; the AX audio microcode accepted. Not yet done:
-the title and menus, play, saves, save states, a game started with the
-launcher's PLAY button, a controller, speaker output, Windows and Android.
+(one native core of 13,674 functions) and a boot with no stop: the Pixar,
+Buena Vista Games, THQ and Rainbow Studios logo movies (Bink) and the legal
+screen; the title, the main menu, Story Mode (Full Size), its opening scene
+in Radiator Springs, and the first race driven live: gas, steering, McQueen
+up to 101 mph through town and the desert, and the game's own off-track
+reset, at about 30 FPS. F5 save states written at the start line and
+mid-race. Not yet done: finishing a race, the game's save after it, loading
+a state, the other events, a game started with the launcher's PLAY button,
+a controller, speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
 
@@ -95,7 +103,21 @@ The port's key table (the launcher's **Controls**):
 | `F5` / `F7` | Save state / load the newest state |
 | `F1` / `F3` / `F11` | Renderer menu / performance overlay / full screen |
 
-What each button does in the game is filled in as it is played.
+In Cars (from the game's own driving-controls screen; gas, steering and
+Start checked in play): the stick steers, A is gas, B brake, X e-brake,
+Y tilt, L powerslide, the C-stick rotates the camera, the D-pad picks camera
+presets, Start pauses; in menus the stick scrolls and A picks.
+
+## Save states
+
+**F5** saves a state and **F7** loads the newest one; the F1 menu's Save and
+Load do the same. States are `*.carsstate` files in `../work/states`
+(`--state-dir DIR` puts them elsewhere), and `--load-state FILE` starts the
+game from one. A state holds the whole machine (CPU, RAM, ARAM, every device
+the host models, the Direct GX gather state and the GX register file); the
+memory card is never part of a state. Two states were written in the first
+race (field 9806 at the start line, 12785 mid-race); loading one has not
+been checked on this game yet.
 
 ## Status
 
@@ -147,7 +169,85 @@ flashed single green frames in these movies; that was fixed in Eye of
 Providence before its 0.1.5 release, and the boot on the published 0.1.5
 was checked off screen: 2,266 frames, no flashed frame, the movies play.
 
-Not yet done: the title and menus, play, saves.
+**In play** (on the Eye of Providence 0.1.5 release): the title, the main
+menu, Story Mode (Full Size), its opening scene in Radiator Springs, and the
+first race driven live with the keyboard, McQueen up to 101 mph, the game's
+off-track reset working; about 30 FPS, the CPU thread at 80-94%. Save states
+written at the start line and mid-race.
+
+Not yet done: finishing a race and the game's save after it, loading a
+state, the other events.
+
+## Bring-up notes
+
+- **The game's own symbols.** The disc carries `/CarsGCN.elf`, the game's
+  unstripped executable; converted to a DOL it is byte-identical to
+  `main.dol`, so its 13,396 function names are used as they are (they stay
+  in `../work`). `GXBegin` (`80365948`) was proven word for word against
+  Dino Thunder's (`dgx_game.py`, `lift/dgx.json`).
+- **No known stop**: the lift needed none (`lift/lift-profile.json`).
+- **The idle loop** is the SDK's `SelectThread` self-loop at `0x8030D268`,
+  named by the game's symbols; `scripts/run.sh` passes it with `--idle`, and
+  the host checks its words against the DOL before using it.
+- **The AX microcode** is the one Dino Thunder and Finding Nemo use (0x1EC0
+  bytes, fnv `df45d3dc67675988`), accepted by its fingerprint.
+- **Movies from the CPU.** The Bink logo movies are decoded by the game into
+  the XFB with no GX draws; they need Eye of Providence 0.1.5 (below). The
+  first version of that renderer change flashed green frames in these
+  movies, because the game uses the 32 rows past its 448-row display copies
+  for other data; fixed before the release.
+
+## Performance
+
+Not measured on a recorded route yet. What the overlay showed while playing
+on the laptop (Intel Core Ultra 7 155H, Arc graphics, Linux, renderer at 1×,
+Eye of Providence 0.1.5, while the laptop also streamed): the game's 30 FPS
+in the menus, scenes and the first race, the CPU thread at 80-94%, Speed
+93-103% and Max (headroom) 107-127% in the menus and the race, with single
+frames down to 22 FPS. This is the heaviest GameCube port so far on this
+laptop; a route with uncapped and real-speed numbers is next.
+
+## Replay and diagnostics
+
+Run options: `--frames N`, `--seconds N`, `--uncapped`, `--status-every N`,
+`--trace-{mmio,spr,di,si,dsp,exi} N`, `--save-dir DIR`, `--card-a FILE`,
+`--eop-dir DIR`, `--state-dir DIR`, `--load-state FILE`, `--idle ADDR:OFF`;
+see `build/cars-gc --help`. `--frames` (video fields) and `--seconds` only
+stop a run; only `--uncapped` lifts the real-speed pacing.
+
+The pad of channel 1 can be recorded and replayed by video field:
+`CARS_PAD_RECORD=FILE` writes `FIELD BUTTONS X Y` lines, `CARS_PAD_REPLAY=FILE`
+plays them back and then hands the pad back to live input; give each replay
+its own empty `--save-dir`. `CARS_FRAME_LOG=FILE` writes one line per game
+picture (field, time in ns, REL image, draws). Other switches:
+`CARS_TRACE_PAD`, `CARS_TRACE_MC`, `CARS_TRACE_PERF`, `CARS_TRACE_FIN=LO:HI`,
+`CARS_TRACE_DL`, `CARS_TRACE_IRQ`, `CARS_TRACE_VI`, `CARS_THREADS`,
+`CARS_WATCH_PC`, `CARS_DUMP_RAM=FILE`, `CARS_AUDIO_DUMP`. `CARS_DET_SYNC=0`
+raises GPU interrupts when the renderer reports instead of at the emulated
+point (faster, not exact). For the renderer, `AURORA_TRACE_XFB=1` logs its
+XFB decisions (the GPU copy or the CPU's picture).
+
+## Smoke test
+
+```sh
+tests/smoke.sh ../work/ppc/native/*.so /path/to/disc.iso /path/to/libsagas_live_graphics.so 120
+ctest --test-dir build --output-on-failure   # Hashi gc-dev contract test
+scripts/gate.sh                               # source rules (EoP required, no FIFO path)
+```
+
+## Source layout
+
+| Path | What |
+|---|---|
+| `host/gc_host.cpp` | The host: DOL/disc loader, Flipper device model (CP/PE/VI/PI/MI/DSP+ARAM+AI/DI/SI/EXI/GP), timing and interrupts, the EoP session (Direct GX records, audio, pads, overlay numbers), memory card, IPL RTC/SRAM/font, save states |
+| `host/gc_ax.cpp` | The AX DSP microcode's frame work: command lists, voice decode (ADPCM/PCM), resampling, mixing, AI-DMA output |
+| `host/gc_disc.cpp` | The disc image (or a bare `main.dol`): the DOL, the apploader's hand-off, the file table (FST) |
+| `lift/` | The lift profile and the Direct GX descriptor |
+| `launcher/launcher.py` | The GTK launcher (`--check` prints what is ready without a window) |
+| `scripts/` | Setup, play, launcher, desktop entry, renderer, host and core builds, disc check (`carsdisc.py`), source gate |
+| `tests/smoke.sh` | The headless smoke run |
+| `third_party/hashi/` | Vendored Hashi components (MIT): `gc-dev` (DTK, memory card, SRAM) and `gc-cheats` |
+| `docs/STATUS.md` | What is verified, the stops met and how each was closed |
 
 ## Timed development
 
@@ -186,6 +286,11 @@ then.
   drawn, were shown); fixed as `1824c61` and `2da1430`.
 - **T+113 min** - Eye of Providence 0.1.5 released with the fix and pinned
   here; the boot checked on it off screen: 2,266 frames, no flashed frame.
+- **T+114-117 min** - On the 0.1.5 release: the title, the main menu, Story
+  Mode, its opening scene (Mater, McQueen under the Grand Prix banner).
+- **T+117 min** - The first race, driven live: McQueen up to 101 mph through
+  Radiator Springs and the desert, the game's off-track reset; save states
+  at the start line and mid-race.
 
 ## License and provenance
 
