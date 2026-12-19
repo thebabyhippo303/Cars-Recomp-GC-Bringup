@@ -64,8 +64,9 @@ scripts/run.sh
 
 The scripts and the host are the Finding Nemo port's, renamed for this game
 (see `PROVENANCE.md`); none of them has been run for Cars yet. The lift
-profile (no known stops recorded yet) and the Direct GX descriptor are in
-`lift/`; no lift has been run, so setup has not finished one.
+profile (no known stops needed by the first lift) and the Direct GX
+descriptor are in `lift/`. The first lift compiled (below); setup and the
+scripts have not been run end to end for Cars.
 
 ## Controls
 
@@ -123,7 +124,12 @@ Not checked by this tool in this mode: the layout of `__GXData`'s vertex
 descriptor and attribute tables (it names `layout_checked: []`); the first
 lift and boot will show it.
 
-Not yet done: the lift, a boot, any picture, play, saves.
+**First lift compiled** on a desktop with 25 GB of memory, 12 jobs: 13,674
+guest functions and one native core of 226,849,520 bytes in 958.7 seconds
+(616.8 of them emitting source), with no stop and no known-stop patch
+needed; 266 Direct GX sites, one `GXBegin` lift. The core is not booted yet.
+
+Not yet done: a boot, any picture, play, saves.
 
 ## Timed development
 
@@ -150,6 +156,10 @@ then.
   were not carried over: they are that game's.
 - **T+21 min** - The Direct GX descriptor and the lift profile committed
   (no known stops: the first lift decides whether one is needed).
+- **T+24 min** - The SDK idle loop read from the game's own `SelectThread`
+  (`8030D268`) and put in `scripts/run.sh`.
+- **T+24-40 min** - First lift (`make_core.sh`, Kit 07, `-O2`): 13,674
+  functions, no stop, one core of 226,849,520 bytes, 958.7 s.
 
 ## License and provenance
 
