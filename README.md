@@ -63,7 +63,7 @@ scripts/run.sh
 ```
 
 The scripts and the host are the Finding Nemo port's, renamed for this game
-(see `PROVENANCE.md`); none of them has been run for Cars yet. The lift
+(see `PROVENANCE.md`); only `make_core.sh` has been run for Cars so far. The lift
 profile (no known stops needed by the first lift) and the Direct GX
 descriptor are in `lift/`. The first lift compiled (below); setup and the
 scripts have not been run end to end for Cars.
