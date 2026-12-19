@@ -3,7 +3,7 @@
 A native static-recompilation port of **Disney-Pixar Cars** (GameCube, USA,
 `GKJE78`) built with the TNRP method: the game's PowerPC code is lifted ahead
 of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)
-Kit 07**) and compiled to a native module, and a GPL-3.0 host supplies guest
+commit `3d012e1`**) and compiled to a native module, and a GPL-3.0 host supplies guest
 RAM, the Flipper device registers, timing and interrupts, pads, memory card,
 disc and the audio DSP's work. Graphics go only through
 **[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence)
@@ -165,7 +165,7 @@ then.
 
 The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
 The vendored Hashi components keep their MIT notice
-(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned Kit 07 commit),
+(`third_party/hashi/LICENSE-MIT.txt`). Nimbus Lifter (pinned commit `3d012e1`),
 Eye of Providence (0.1.4 release) and the game disc are not bundled and stay
 under their own terms. The host started from the Finding Nemo port, whose
 lineage goes back through BIONICLE Heroes, Power Rangers: Dino Thunder,
