@@ -32,16 +32,13 @@ Captured directly from the Linux port in the EoP window at 1× (640 × 480),
 performance overlay on, played live with the keyboard on the Eye of
 Providence 0.1.5 release (the race frames are from the live feed).
 
-**Verified so far** - the disc intake and the game's own symbols, the lift
-(one native core of 13,674 functions) and a boot with no stop: the Pixar,
-Buena Vista Games, THQ and Rainbow Studios logo movies (Bink) and the legal
-screen; the title, the main menu, Story Mode (Full Size), its opening scene
-in Radiator Springs, and the first race driven live: gas, steering, McQueen
-up to 101 mph through town and the desert, and the game's own off-track
-reset, at about 30 FPS. F5 save states written at the start line and
-mid-race, and a start from the mid-race state. Not yet done: finishing a
-race, the game's save after it, the other events, a game started with the launcher's PLAY button,
-a controller, speaker output, Windows and Android.
+**Verified so far** - Story Mode from an empty memory card: a profile made and
+saved, the opening scene, the first race driven to the end (1st of 5, 2:30.12),
+the win saved, and that save loaded after a restart; then free driving in
+Radiator Springs, the map and the pause menu. The controls one by one, except
+boost, which the game had not offered yet. Not yet done: the later events,
+Arcade and Versus mode, a controller, speaker output, Windows and Android.
+`docs/STATUS.md` has the details.
 
 ## No game code or assets are in this repository
 
@@ -120,7 +117,8 @@ The port's key table (the launcher's **Controls**):
 In Cars (from the game's own driving-controls screen; gas, steering and
 Start checked in play): the stick steers, A is gas, B brake, X e-brake,
 Y tilt, L powerslide, the C-stick rotates the camera, the D-pad picks camera
-presets, Start pauses; in menus the stick scrolls and A picks.
+presets, Start pauses. In menus the D-pad scrolls and A picks: the game's menus
+do not listen to the stick.
 
 ## Save states
 
@@ -192,8 +190,8 @@ off-track reset working; about 30 FPS, the CPU thread at 80-94%. Save states
 written at the start line and mid-race; the mid-race state loads and play
 goes on.
 
-Not yet done: finishing a race and the game's save after it, the other
-events.
+The first race is finished and its save loads after a restart (2026-12-22). Not
+yet done: the other events.
 
 ## Bring-up notes
 
@@ -274,8 +272,7 @@ scripts/gate.sh                               # source rules (EoP required, no F
 
 ## Timed development
 
-Clock started with the Owner's go, 2026-12-19 00:39:29 CST. Times are from
-then.
+Clock started 2026-12-19 00:39:29 CST. Times are from then.
 
 - **T+0** - Bring-up given: the disc archive and an empty repository
   (GPL-3.0 `LICENSE`). Queued behind Finding Nemo.

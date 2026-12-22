@@ -2,7 +2,7 @@
 
 ## Timeline (2026-12-19, CST)
 
-- 00:39:29 the Owner's go: `Disney_Pixar Cars.zip` and an empty repository
+- 00:39:29 start: `Disney_Pixar Cars.zip` and an empty repository
   (GPL-3.0 `LICENSE`). Queued behind Finding Nemo.
 - 00:53 the archive is a 7-Zip file named `.zip` (its first bytes `37 7A BC
   AF 27 1C`; 857,879,142 bytes, SHA-256 `ed40e5c8…eddb`); one member,
@@ -70,6 +70,23 @@
 - 02:35-02:37 the first race, driven live (A gas, stick steers): 5th of 5 at the start, 20 -> 101 mph through Radiator Springs and into the desert, one OFF TRACK and the game's reset, back on the road at 101 mph. F5 states at field 9806 (start line) and 12785 (mid-race). Single frames down to 22 FPS.
 - Host: the state files were named `*.fnstate` (Finding Nemo's name, left from the copy); now `*.carsstate` (the two states renamed). Loading a state not checked yet.
 - 02:39 `--load-state` of the mid-race state (field 12785) on the rebuilt host: straight back into the race (5/5, lead -00:29.68), gas and steering work, the game's OFF TRACK 3-2-1 countdown with its arrow back to the road. Launcher picture taken (0.1.5 release, lift record `ppc/result.json` copied from the desktop lift so the launcher reads O2: its core SHA-256 matches).
-- 2026-12-19 02:52 Performance numbers marked not clean (taken while the laptop also encoded the live stream); Owner rule: no measurement unless the run is clean. To be redone on an idle machine.
+- 2026-12-19 02:52 Performance numbers marked not clean (taken while the laptop also encoded the live stream); no measurement unless the run is clean. To be redone on an idle machine.
 - 03:35-03:38 from the mid-race state: lap 1 finished (the lap counter at 2), McQueen back through Radiator Springs at 94 mph; several off-track resets. The laptop (CPU package 95 C, the stream running) throttled the game to 34-73% speed, 9-21 FPS, so play stopped there; a state saved on lap 2. The race is not finished yet.
 - 2026-12-19 08:35 Eye of Providence 0.1.6 (tag commit `d5b8fdf`: a texture copy sampled through a larger texture descriptor sits at its top-left, which puts Budokai's projected shadows back under the fighters) pinned in `scripts/build_eop.sh`. This game was not re-run on 0.1.6.
+
+## 2026-12-22
+
+Played on the shared host [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) (`0f7f9a8`) with
+Eye of Providence 0.1.14 and the core of 2026-12-19, from an empty memory card, at a quarter to half of the game's speed.
+
+- A profile made and saved, and loaded after a restart.
+- Story Mode, Full Size: the Radiator Springs Grand Prix driven to the end, 1st of 5 in 2:30.12, best lap 47.04.
+- The game saved the win. After a restart the save loaded with 5 of 250 trophies. Two new events were open.
+- Free driving in Radiator Springs, the map, the statistics, the pause menu and its Save Game.
+- Controls checked one by one: stick steers, A gas, B brake and reverse, X emergency brake, Y with the stick tilts the car,
+  L powerslide, Z opens the map in town, C-stick turns the camera, D-pad Up changes the view, Start pauses. R is boost, and
+  the game had not offered it yet. The menus listen to the D-pad and the buttons, not to the stick.
+- The session was recorded (45,509 fields, 12 min 39 s), and its replay ended in the same place.
+- Found: about one save state in ten froze the game when it was loaded, because a report from the graphics chip was still on
+  its way. Fixed in the shared host.
+- The pinned Nimbus Lifter's successor (`6243a59`) translates the game without a stop: 13,674 functions.
