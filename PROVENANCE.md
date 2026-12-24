@@ -41,3 +41,16 @@ Everything in this repository is GPL-3.0-only unless a file says otherwise.
 licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
 copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
 header they had, as the copies here do.
+
+## Finished programs, version 0.1.3
+
+| System | File | SHA-256 |
+| :--- | :--- | :--- |
+| Linux x86-64 | `cars-gkje78-linux-x86_64.run` | `c552fd3b3802039dade14cf856480e48449aaab4b3e67dfe7d69fa082f23bf9c` |
+| Windows x64 | `cars-gkje78-windows-x86_64.exe` | `5a22265cddc8eda4e5a037ebddddd250eb93d00e6ec67d0e339511b96206983a` |
+| Android arm64 | `cars-gkje78-android-arm64.apk` | `ad4b2a33fa5fa409bd2f7200ab64c9b403f186e82a5a5a9d284186b2b5617943` |
+
+- **Host:** https://github.com/thebabyhippo303/Kami-No-Shinden (`5edcd97a8040bb4d02544514998df20b15785244`)
+- **Renderer:** https://github.com/thebabyhippo303/eye-of-providence (`v0.1.21`)
+- **Lifter:** https://github.com/thebabyhippo303/Nimbus-Lifter (`3afce85e80091062fe991789825548c9d95c1408`)
+- **Bundled shader seed:** `initial_pipeline_cache.db` (68 verified Aurora pipelines precompiled at startup)
