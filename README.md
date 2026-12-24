@@ -8,11 +8,11 @@ The disney games need better optimization in general for lowered power devices. 
 
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/tag/v0.1.0)
+[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/tag/v0.1.1)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
 [![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%20da415a9-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
-[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.16-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.17-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
 
 <br>
@@ -42,44 +42,45 @@ A native static-recompilation port of **Disney-Pixar Cars** (GameCube, USA, `GKJ
 
 > **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GKJE78`). The launcher checks the game ID and `main.dol` SHA-256 (`dc9180d8…1dea`) before launching.
 
-[Quick Start](#quick-start) · [What's in v0.1.0](#whats-in-v010) · [Gameplay](#gameplay) · [Controls](#controls) · [Save States](#save-states) · [Bring-Up Notes](#bring-up-notes) · [License & Provenance](#license-and-provenance)
+[Quick Start](#quick-start) · [What's in v0.1.1](#whats-in-v011) · [Gameplay](#gameplay) · [Controls](#controls) · [Save States](#save-states) · [Bring-Up Notes](#bring-up-notes) · [License & Provenance](#license-and-provenance)
 
 ---
 
 ## Quick Start
 
-### Prebuilt Launchers ([`v0.1.0` on Releases](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/tag/v0.1.0))
+### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/tag/v0.1.1))
 
 Download the standalone launcher for your platform, open it, pick your legally dumped USA `GKJE78` disc, and press **Play** — no coding or build toolchain required.
 
-| Platform | Download (`v0.1.0`) | Size | How to run |
+| Platform | Download (`v0.1.1`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`cars-gkje78-linux-x86_64.run`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.0/cars-gkje78-linux-x86_64.run) | 89.1 MiB | `chmod +x cars-gkje78-linux-x86_64.run && ./cars-gkje78-linux-x86_64.run` |
-| **Windows x64** | [`cars-gkje78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.0/cars-gkje78-windows-x86_64.exe) | 73.9 MiB | Double-click to launch |
-| **Android arm64** | [`cars-gkje78-android-arm64.apk`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.0/cars-gkje78-android-arm64.apk) | 133.6 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.0/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`cars-gkje78-linux-x86_64.run`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.1/cars-gkje78-linux-x86_64.run) | 89.1 MiB | `chmod +x cars-gkje78-linux-x86_64.run && ./cars-gkje78-linux-x86_64.run` |
+| **Windows x64** | [`cars-gkje78-windows-x86_64.exe`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.1/cars-gkje78-windows-x86_64.exe) | 73.8 MiB | Double-click to launch |
+| **Android arm64** | [`cars-gkje78-android-arm64.apk`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.1/cars-gkje78-android-arm64.apk) | 133.6 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup/releases/download/v0.1.1/SHA256SUMS) | — | Verify download integrity |
 
 **Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
 
 ---
 
-## What's in `v0.1.0`
+## What's in `v0.1.1`
 
-An early `v0.1.0` release across **Linux x86-64**, **Windows x64**, and **Android arm64**:
+Updated `v0.1.1` release across **Linux x86-64**, **Windows x64**, and **Android arm64**:
 
 - **Measured performance:** **50–60 FPS at 4K** on an Intel Core Ultra 7 155H with Arc integrated graphics.
-- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.16`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.17`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Controller upgrades (Eye of Providence `v0.1.17`):** Full-range smooth radial sticks, per-axis stick inversion and stick swap, 1–10 C-stick sensitivity, fixed controller rebinding, and a live dual-stick monitor in `F1 -> Controls`.
 - **Story Mode, saves & save states:** Verified through Story Mode profile creation, opening scenes, completing and winning the first race (1st of 5), saving and reloading from the memory card, free driving in Radiator Springs, and save states (`F5`/`F7` and `F1` menu) across Linux, Windows, and Android.
 - **Bink movies & AX audio:** CPU-decoded Bink logo movies play cleanly through Eye of Providence's XFB path, and AX DSP audio mixing is handled natively.
 - **HD texture packs:** Load custom texture packs directly through the launcher.
 - **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
 
-### Release Stack (`v0.1.0`)
+### Release Stack (`v0.1.1`)
 
 | Component | Source | Revision |
 | :--- | :--- | :--- |
 | Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ da415a9` |
-| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.16` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.17` |
 | Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 3afce85` |
 
 ---
