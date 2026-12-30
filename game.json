@@ -1,0 +1,26 @@
+{
+  "title": "Cars",
+  "slug": "cars-gkje78",
+  "version": "0.1.4",
+  "android_package": "org.nimbusrecomp.cars",
+  "games": [
+    {
+      "id": "GKJE78",
+      "title": "Cars",
+      "console": "gc",
+      "main_dol_sha256": "dc9180d89051973dc1bf4560e8c8d1b4d6b468d95b957cfbf765333e39021dea",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}

@@ -1,56 +1,39 @@
 # Provenance
 
-Everything in this repository is GPL-3.0-only unless a file says otherwise.
+## Game input (not in this repository)
 
-## Started from
+- Cars, GameCube `GKJE78`, SHA-256 of `main.dol`: `dc9180d89051973dc1bf4560e8c8d1b4d6b468d95b957cfbf765333e39021dea`
 
-- **Finding Nemo GameCube port** (same owner, GPL-3.0-only,
-  https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) at
-  `a231f1f`: the host (`host/`), scripts, launcher, tests and build files,
-  renamed (`cars-gc`,
-  `CARS_*` switches, `scripts/carsdisc.py`) and adapted to this game (disc ID,
-  `main.dol` digest). It carries the save states and the draw-done ordering
-  written in the BIONICLE Heroes and Battalion Wars ports. Its own provenance
-  carries over with the files: it started from the BIONICLE Heroes port
-  (https://github.com/thebabyhippo303/Bionicle-heros-recomp) at `719c4c0`,
-  which started from the Power Rangers: Dino Thunder port at `69f0acf`, which
-  started from the Yu-Gi-Oh! The Falsebound Kingdom port
-  (https://github.com/thebabyhippo303/Yu-Gi-Oh-The-Falsebound-Kingdom-Timed-Bring-Up
-  at `c73687c`), which started from the Harvest Moon: A Wonderful Life port,
-  which started from the Super Mario Sunshine port, which started from the
-  Beyblade VForce port (Hashi components in `third_party/hashi`,
-  the DejaVu font for the IPL ROM font).
-- **What was not carried over from the Finding Nemo tree:** its lift profile,
-  its Direct GX descriptor and its idle-loop address, which are that game's
-  addresses; this game's own are in `lift/` and `scripts/run.sh`, derived
-  from its executable (`docs/STATUS.md`).
-- Function names and boundaries: the game's own `/CarsGCN.elf` on its disc,
-  byte-identical to `main.dol` once converted with `dtk elf2dol` (the
-  SHA-256 of the two files is the same); the names stay in `../work`, outside
-  this repository.
-- Not used: any decompilation of this game, any emulator code.
-- **Lifter:** the public Nimbus Lifter at commit `70c9e2c`, which has the
-  `known_stops` profile option and the Direct GX tool's named-difference
-  options inside it; the per-port patch to a private copy of Kit 07
-  (`c88fc71`) that the earlier ports carry is not used here.
+`build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Hashi
-
-`third_party/hashi` holds Hashi components (`gc-dev`: memory card, DTK, SRAM;
-`gc-cheats`). Upstream, https://github.com/thebabyhippo303/hashi-lib, is now
-licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
-copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
-header they had, as the copies here do.
-
-## Finished programs, version 0.1.3
+## Finished programs, version 0.1.4
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `cars-gkje78-linux-x86_64.run` | `c552fd3b3802039dade14cf856480e48449aaab4b3e67dfe7d69fa082f23bf9c` |
-| Windows x64 | `cars-gkje78-windows-x86_64.exe` | `5a22265cddc8eda4e5a037ebddddd250eb93d00e6ec67d0e339511b96206983a` |
-| Android arm64 | `cars-gkje78-android-arm64.apk` | `ad4b2a33fa5fa409bd2f7200ab64c9b403f186e82a5a5a9d284186b2b5617943` |
+| Linux x86-64 | `cars-gkje78-linux-x86_64.run` | `310374a72119b126125bcfe3a698427f3479fca0b3c9b1c82dfd53a24078064f` |
+| Windows x64 | `cars-gkje78-windows-x86_64.exe` | `ed2efae1b7bb2d707bf154e2a40ae25fad79f9c3ee97b666a9092c35bcfd3d80` |
+| Android arm64 | `cars-gkje78-android-arm64.apk` | `98cb5ca891c7e45559ff51146bba014d6089b8e23ed382e6aea10a546822726d` |
 
-- **Host:** https://github.com/thebabyhippo303/Kami-No-Shinden (`5edcd97a8040bb4d02544514998df20b15785244`)
-- **Renderer:** https://github.com/thebabyhippo303/eye-of-providence (`v0.1.21`)
-- **Lifter:** https://github.com/thebabyhippo303/Nimbus-Lifter (`3afce85e80091062fe991789825548c9d95c1408`)
-- **Bundled shader seed:** `initial_pipeline_cache.db` (68 verified Aurora pipelines precompiled at startup)
+These record how the programs were made. They don't say how far the game has been played.
+
+## Parts fetched when building
+
+| Part | Source | Revision |
+| :--- | :--- | :--- |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.24` |
+| Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `66c75eb4c045be1be1324e05ce33ac24fa9ce8c0` |
+| SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
+
+## Third-party files in this repository
+
+| File | What it is | License |
+| :--- | :--- | :--- |
+| `launcher/src/stb_truetype.h` | Font drawing, by Sean Barrett | MIT or Unlicense |
+| `launcher/src/tnrp_fonts.inc` | The Lato font, by Łukasz Dziedzic | OFL-1.1 |
+| `launcher/import/src/launcher/vendor/zstd` | zstd, for compressed discs and the program's own package, by Meta Platforms, Inc. and affiliates | BSD-3-Clause |
+| `launcher/import/src/launcher/vendor/lzma` | LZMA SDK, for 7z archives and compressed discs, by Igor Pavlov | LZMA-SDK-9.22 |
+| `launcher/import/src/launcher/vendor/bzip2` | bzip2, for compressed discs, by Julian R Seward | bzip2-1.0.6 |
+| `launcher/import/src/third_party/unrar` | UnRAR 7.3.2, opens RAR archives. It may not be used to make a RAR archiver, by Alexander Roshal | LicenseRef-UnRAR |
+
+The icons are drawn by a program from the game's name and code. They contain no game art.

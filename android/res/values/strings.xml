@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Cars</string>
+  <string name="shader_seed_digest" translatable="false" />
+  <string name="eop_version" translatable="false">v0.1.24</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
+  <string-array name="game_ids" translatable="false">
+    <item>GKJE78</item>
+  </string-array>
+  <string-array name="game_titles" translatable="false">
+    <item>Cars</item>
+  </string-array>
+  <string-array name="game_dols" translatable="false">
+    <item>dc9180d89051973dc1bf4560e8c8d1b4d6b468d95b957cfbf765333e39021dea</item>
+  </string-array>
+  <string-array name="game_rels" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_idles" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_shader_seeds" translatable="false">
+    <item />
+  </string-array>
+  <integer-array name="game_fps" translatable="false">
+    <item>0</item>
+  </integer-array>
+</resources>
