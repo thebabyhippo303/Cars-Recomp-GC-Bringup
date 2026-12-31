@@ -185,7 +185,7 @@ Detailed step-by-step bring-up history lives in [`docs/STATUS.md`](docs/STATUS.m
 - **T+14–16 min** — Disc unpacked and verified (`GKJE78`); `/CarsGCN.elf` verified byte-identical to `main.dol`; `GXBegin` (`80365948`) proven word for word.
 - **T+19–24 min** — Initial host, scripts, lift profile, Direct GX descriptor, and idle-loop address (`0x8030D268`) committed.
 - **T+24–40 min** — Full 13,674-function lift succeeded in 958.7 s with zero known stops (266 Direct GX sites).
-- **T+57–117 min** — First boot through Bink logos (XFB green-frame fix landed in Eye of Providence `v0.1.26`), title screen, Story Mode, Radiator Springs opening scene, and live first race up to 101 mph with save states working.
+- **T+57–117 min** — First boot through Bink logos (XFB green-frame fix landed in Eye of Providence `v0.1.24`), title screen, Story Mode, Radiator Springs opening scene, and live first race up to 101 mph with save states working.
 - **2026-12-22** — First race driven to 1st place and memory card save verified across restart.
 
 ---
