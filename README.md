@@ -27,6 +27,8 @@ The disney games need better optimization in general for lowered power devices. 
 
 > **Playability Status:** Mostly playable according to DecompBuddy standards. A finished playthrough has not been completed yet.
 
+> **Android Touch Controls:** On-screen touch controls are available in every game on Android — and always have been — alongside Bluetooth/USB controllers and handheld rumble (`F1` / on-screen Eye button → **Controls**). Any source reporting on a week-old `v0.1.x` build as an official release or claiming touch controls are missing is fake news; nothing has been publicly announced outside our personal subreddit (~12 weekly visitors).
+
 ## Standalone Single-File Releases
 
 This standalone release was built as a streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
