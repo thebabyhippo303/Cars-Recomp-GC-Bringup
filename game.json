@@ -1,7 +1,7 @@
 {
   "title": "Cars",
   "slug": "cars-gkje78",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "android_package": "org.nimbusrecomp.cars",
   "games": [
     {
